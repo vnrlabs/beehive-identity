@@ -11,7 +11,7 @@ $repositories = [];
 foreach (["identity", "platform-foundation", "platform-hook-contracts", "platform-contracts"] as $name) {
     $repositories[] = [
         "type" => "path",
-        "url" => dirname($root)."/".$name,
+        "url" => $name === "identity" ? $root : $argv[2]."/".$name,
         "options" => ["versions" => ["vnrlabs/".$name => "1.x-dev"]],
     ];
 }
@@ -28,7 +28,7 @@ echo json_encode([
     "minimum-stability" => "dev",
     "prefer-stable" => true,
 ], JSON_THROW_ON_ERROR);
-' "$package_dir" > composer.json
+' "$package_dir" "${BEEHIVE_TEST_DEPENDENCIES:?Run composer --working-dir=tests/ci test or point BEEHIVE_TEST_DEPENDENCIES to staged checkouts}" > composer.json
 composer install --no-interaction --no-progress
 mkdir -p bootstrap/cache config
 if [ "${IDENTITY_TEST_SANCTUM:-0}" = 0 ]; then
