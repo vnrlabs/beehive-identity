@@ -1,0 +1,34 @@
+{
+    "name": "vnrlabs/identity",
+    "description": "Provider-backed authentication and scoped identity for Laravel.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "~8.5.0",
+        "laravel/framework": "^13.0",
+        "vnrlabs/platform-contracts": "^1.0",
+        "vnrlabs/platform-foundation": "^1.0",
+        "vnrlabs/platform-hook-contracts": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "VnrLabs\\Beehive\\Identity\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "sh tests/install-host.sh"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "VnrLabs\\Beehive\\Identity\\IdentityServiceProvider"
+            ]
+        }
+    },
+    "suggest": {
+        "laravel/sanctum": "Enables optional first-party personal access token authentication and stateful SPA integration."
+    }
+}
