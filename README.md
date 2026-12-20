@@ -4,11 +4,11 @@
 
 The package owns no account table, password recovery or authentication routes. Sanctum is optional. Identity leaves the host's native guard configuration in place.
 
-From the package directory, run `composer validate --strict --no-check-lock` and `composer --working-dir=tests/ci test`. The test harness installs Identity into a separate Laravel host with no account store.
+From the package directory, run `composer validate --strict --no-check-lock` and `composer test`. The test harness installs Identity into a separate Laravel host with no account store.
 
 The host configures identity verification through `auth.guards` and `auth.providers`. Identity verifies requests through the selected guard. A credential check on a native session guard returns the verified candidate before establishing a session.
 
-To also exercise native Sanctum stateful and bearer verification, run `IDENTITY_TEST_SANCTUM=1 composer --working-dir=tests/ci test`. The test host installs Sanctum 4.3 or a compatible 4.x release without adding a production dependency.
+To also exercise native Sanctum stateful and bearer verification, run `IDENTITY_TEST_SANCTUM=1 composer test`. The test host installs Sanctum 4.3 or a compatible 4.x release without adding a production dependency.
 
 Configure `auth.guards.<name>.principal_mapper` with a class implementing `PrincipalMapper` to map a verified native `Authenticatable`. Laravel resolves it through dependency injection. The default mapper uses the native session or Sanctum driver, the stable provider identifier, and `principal_issuer` (falling back to `app.url`). It copies no provider attributes. Custom mappers can add explicitly approved and source-labelled claims. Configure disambiguation in the mapper when identity sources can share identifiers.
 
@@ -31,4 +31,4 @@ Host eligibility and token authorization callbacks return a native Laravel autho
 
 ## Standalone CI
 
-Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
+Run `composer test` with PHP 8.5 and Composer. The fixture installs Identity from the checkout and resolves its dependencies from default Packagist. Run `composer test:release` for both the base and optional Sanctum suites. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
