@@ -19,7 +19,11 @@
         }
     },
     "scripts": {
-        "test": "sh tests/install-host.sh"
+        "test": "sh tests/install-host.sh",
+        "test:release": [
+            "@test",
+            "IDENTITY_TEST_SANCTUM=1 sh tests/install-host.sh"
+        ]
     },
     "extra": {
         "laravel": {
